@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170e16">
+  <meta name="description" content="月影西行，原创 2D 像素横版动作游戏。">
+  <title>月影西行 · 像素街机</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="art.js"></script>
+  <script defer src="effects.js"></script>
+  <script defer src="characters.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="cabinet">
+    <header class="toolbar">
+      <div class="brand"><span class="moon" aria-hidden="true">◒</span><h1>月影西行</h1></div>
+      <div class="options">
+        <button id="sound" type="button" aria-pressed="true">音效开</button>
+        <button id="restart" type="button" disabled>重开</button>
+        <button id="pause" type="button" disabled>暂停</button>
+      </div>
+    </header>
+    <section id="game" class="game" tabindex="-1" aria-label="月影西行游戏">
+      <canvas id="screen" width="960" height="720" aria-label="横版像素战斗画面"></canvas>
+      <div id="hud" class="hud" hidden>
+        <div class="hero-hud">
+          <div class="fighter-face hero-face" aria-hidden="true"></div>
+          <div class="hero-readout">
+            <div class="heading"><strong>孙悟空</strong><b id="score">000000</b></div>
+            <div class="meter health"><i id="life"></i></div>
+            <div class="energy"><div class="meter"><i id="power"></i></div><span id="rewind">回溯就绪</span></div>
+          </div>
+        </div>
+        <div class="stage-hud"><b id="stage-number"></b><span id="stage-name"></span></div>
+        <div id="enemy" class="enemy">
+          <div class="heading"><strong id="enemy-name"></strong><b id="enemy-phase"></b></div>
+          <div class="meter"><i id="enemy-life"></i></div>
+        </div>
+        <div id="message" class="message" hidden></div>
+      </div>
+      <div id="overlay" class="overlay">
+        <div class="overlay-content">
+          <p id="eyebrow">像素街机</p>
+          <h2 id="title">月影西行</h2>
+          <p id="summary">赤砂荒道，一棍开路。</p>
+          <button id="start" class="start" type="button" disabled>开始游戏</button>
+        </div>
+      </div>
+      <section id="story" class="story" aria-label="关卡对白" hidden>
+        <div id="speaker-picture" class="fighter-face" aria-hidden="true"></div>
+        <div class="speech"><b id="speaker"></b><p id="line"></p></div>
+        <button id="next" type="button">继续</button>
+      </section>
+      <p id="status" class="sr-only" role="status"></p>
+    </section>
+    <div id="touch" class="touch" aria-label="触屏操作" hidden></div>
+    <footer class="keys" aria-label="键盘操作">
+      <span><kbd>A</kbd><kbd>D</kbd> 移动</span><span><kbd>空格</kbd> 跳跃</span><span><kbd>J</kbd> 三段连击</span>
+      <span><kbd>K</kbd> 闪避</span><span><kbd>L</kbd> 长棍</span><span><kbd>R</kbd> 回溯</span>
+    </footer>
+  </main>
+</body>
+</html>
